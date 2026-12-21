@@ -1,6 +1,8 @@
+# $schema: https://raw.githubusercontent.com/semaphoreio/semaphore/98bb4752c79049d36324e8c76451cd704c7924f3/plumber/spec/priv/v1.0.yml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/semaphoreio/semaphore/98bb4752c79049d36324e8c76451cd704c7924f3/plumber/spec/priv/v1.0.yml
 # This file is managed by ServiceBot plugin - Semaphore. The content in this file is created using a common
 # template and configurations in service.yml.
-# Any modifications made to version, name, agent, and global_job_config will be overwritten by the generated
+# Any modifications made to version, name, agent and global_job_config will be overwritten by the generated
 # content in nightly runs. Code changes made to the remaining sections will not be affected.
 # For more information, please refer to the page:
 # https://confluentinc.atlassian.net/wiki/spaces/Foundations/pages/2871296194/Add+SemaphoreCI
@@ -25,6 +27,12 @@ global_job_config:
   prologue:
     commands:
       - checkout
+      - make show-args
+      - make init-ci
+  epilogue:
+    always:
+      commands:
+        - make epilogue-ci
 
 blocks:
   - name: "Lint"
